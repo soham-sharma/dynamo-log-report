@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py .F..                                            [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_criterion_2_total_requests ________________________
+
+    def test_criterion_2_total_requests():
+        """2. The JSON contains a "total_requests" key with the integer value of total requests found in the log."""
+        with open("/app/report.json") as f:
+            data = json.load(f)
+>       assert data.get("total_requests") == 6, f"Expected 6 total_requests, got {data.get('total_requests')}"
+E       AssertionError: Expected 6 total_requests, got 106
+E       assert 106 == 6
+E        +  where 106 = <built-in method get of dict object at 0x72d68726e200>('total_requests')
+E        +    where <built-in method get of dict object at 0x72d68726e200> = {'top_path': '/index.html', 'total_requests': 106, 'unique_ips': 3}.get
+
+/tests/test_outputs.py:17: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED ../tests/test_outputs.py::test_criterion_1_valid_json
+PASSED ../tests/test_outputs.py::test_criterion_3_unique_ips
+PASSED ../tests/test_outputs.py::test_criterion_4_top_path
+FAILED ../tests/test_outputs.py::test_criterion_2_total_requests - AssertionE...
+========================= 1 failed, 3 passed in 0.02s ==========================
