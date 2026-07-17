@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 4 items
+
+../tests/test_outputs.py FFFF                                            [100%]
+
+=================================== FAILURES ===================================
+_________________________ test_criterion_1_valid_json __________________________
+
+    def test_criterion_1_valid_json():
+        """1. The output is a valid JSON file saved at /app/report.json."""
+>       assert Path("/app/report.json").exists(), "no report.json found"
+E       AssertionError: no report.json found
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/app/report.json').exists
+E        +      where PosixPath('/app/report.json') = Path('/app/report.json')
+
+/tests/test_outputs.py:6: AssertionError
+_______________________ test_criterion_2_total_requests ________________________
+
+    def test_criterion_2_total_requests():
+        """2. The JSON contains a "total_requests" key with the integer value of total requests found in the log."""
+>       with open("/app/report.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:15: FileNotFoundError
+_________________________ test_criterion_3_unique_ips __________________________
+
+    def test_criterion_3_unique_ips():
+        """3. The JSON contains a "unique_ips" key with the integer value of unique IP addresses found in the log."""
+>       with open("/app/report.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:21: FileNotFoundError
+__________________________ test_criterion_4_top_path ___________________________
+
+    def test_criterion_4_top_path():
+        """4. The JSON contains a "top_path" key with the string value of the most frequently requested path."""
+>       with open("/app/report.json") as f:
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'
+
+/tests/test_outputs.py:27: FileNotFoundError
+=========================== short test summary info ============================
+FAILED ../tests/test_outputs.py::test_criterion_1_valid_json - AssertionError...
+FAILED ../tests/test_outputs.py::test_criterion_2_total_requests - FileNotFou...
+FAILED ../tests/test_outputs.py::test_criterion_3_unique_ips - FileNotFoundEr...
+FAILED ../tests/test_outputs.py::test_criterion_4_top_path - FileNotFoundErro...
+============================== 4 failed in 0.02s ===============================

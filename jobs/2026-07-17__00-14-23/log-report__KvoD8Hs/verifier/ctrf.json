@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 4,
+            "passed": 0,
+            "failed": 4,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1784261669.528532,
+            "stop": 1784261669.5524123
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_criterion_1_valid_json",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0004986509993614163,
+                "start": 1784261669.5368943,
+                "stop": 1784261669.5479717,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_1_valid_json():\n        \"\"\"1. The output is a valid JSON file saved at /app/report.json.\"\"\"\n>       assert Path(\"/app/report.json\").exists(), \"no report.json found\"\nE       AssertionError: no report.json found\nE       assert False\nE        +  where False = exists()\nE        +    where exists = PosixPath('/app/report.json').exists\nE        +      where PosixPath('/app/report.json') = Path('/app/report.json')\n\n/tests/test_outputs.py:6: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_2_total_requests",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.000346935999004927,
+                "start": 1784261669.548141,
+                "stop": 1784261669.5495756,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_2_total_requests():\n        \"\"\"2. The JSON contains a \"total_requests\" key with the integer value of total requests found in the log.\"\"\"\n>       with open(\"/app/report.json\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:15: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_3_unique_ips",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00029735800035268767,
+                "start": 1784261669.5497158,
+                "stop": 1784261669.550965,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_3_unique_ips():\n        \"\"\"3. The JSON contains a \"unique_ips\" key with the integer value of unique IP addresses found in the log.\"\"\"\n>       with open(\"/app/report.json\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:21: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            },
+            {
+                "name": "test_outputs.py::test_criterion_4_top_path",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0002855120010281098,
+                "start": 1784261669.5510857,
+                "stop": 1784261669.5522752,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_criterion_4_top_path():\n        \"\"\"4. The JSON contains a \"top_path\" key with the string value of the most frequently requested path.\"\"\"\n>       with open(\"/app/report.json\") as f:\n             ^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '/app/report.json'\n\n/tests/test_outputs.py:27: FileNotFoundError",
+                "message": "The test failed in the call phase"
+            }
+        ]
+    }
+}
